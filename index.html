@@ -352,7 +352,7 @@
                 "name": "Xhape",
                 "description": "Professional live visuals, projection mapping and timecoded show control.",
                 "website": "https://xhape.app/",
-                "thumbnail": "screenshots/xhape-social-preview.svg",
+                "thumbnail": "screenshots/xhape-social-preview.png",
             },
             {
                 "name": "ThorVG",
@@ -566,15 +566,12 @@
             const file_ext_pos = thumbnail.lastIndexOf(".");
             const file_name = thumbnail.slice(0, file_ext_pos);
             const thumbnail_webp = `${file_name}.webp`;
-            const thumbnail_source = thumbnail.endsWith(".svg")
-                ? ""
-                : `<source srcset="${thumbnail_webp}">`;
 
             return `
             <div class="card">
                 <div class="card-image">
                     <picture class="image is-4by3">
-                        ${thumbnail_source}
+                        <source srcset="${thumbnail_webp}">
                         <img src="${thumbnail}" loading="lazy">
                     </picture>
                 </div>
